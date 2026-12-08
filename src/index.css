@@ -1,0 +1,254 @@
+/* =========================================================
+   ROOMREVIVE AI — GLOBAL BASE STYLES
+   ========================================================= */
+
+/* =========================================
+   GOOGLE FONTS
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  color: #2d211c;
+
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-weight: 600;
+
+  text-rendering: optimizeLegibility;
+}
+
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+p {
+  margin: 0;
+
+  font-family:
+    "DM Sans",
+    Arial,
+    sans-serif;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+  font-family:
+    "DM Sans",
+    Arial,
+    sans-serif;
+
+  color: inherit;
+
+  text-decoration: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+  font-family:
+    "DM Sans",
+    Arial,
+    sans-serif;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: 0;
+
+  -webkit-tap-highlight-color: transparent;
+
+  user-select: none;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+  font-family:
+    "DM Sans",
+    Arial,
+    sans-serif;
+}
+
+
+/* =========================================
+   IMAGES
+========================================= */
+
+img {
+  display: block;
+
+  max-width: 100%;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   NUMBER INPUT
+========================================= */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+
+  -webkit-appearance: none;
+}
+
+input[type="number"] {
+  appearance: textfield;
+
+  -moz-appearance: textfield;
+}
+
+
+/* =========================================
+   HTML
+========================================= */
+
+html {
+  overflow-x: hidden;
+
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================
+   ACCESSIBLE FOCUS
+========================================= */
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+
+/* =========================================
+   INTERACTIVE ELEMENTS
+========================================= */
+
+button,
+a {
+  user-select: none;
+}
+
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  background: #e2c58a;
+
+  color: #350812;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf5ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7b1d2a;
+
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #671321;
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}

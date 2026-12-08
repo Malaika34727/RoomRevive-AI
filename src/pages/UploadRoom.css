@@ -1,0 +1,1567 @@
+/* =========================================
+   UPLOAD ROOM PAGE
+========================================= */
+
+.upload-room-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: var(--cream-50);
+  color: var(--text-dark);
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.upload-room-main {
+  width: calc(100% - 250px);
+
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  box-sizing: border-box;
+
+  padding: 46px 52px 42px;
+}
+
+
+.upload-room-container {
+  width: min(
+    var(--container-width, 1240px),
+    100%
+  );
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.upload-room-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 40px;
+
+  margin-bottom: 28px;
+}
+
+
+.upload-room-header-content {
+  max-width: 700px;
+}
+
+
+/* =========================================
+   BACK TO ROOM SELECTION
+   GOLD + BURGUNDY
+========================================= */
+
+.upload-room-back {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-bottom: 24px;
+
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--gold-500);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 7px 18px rgba(189, 148, 80, 0.2);
+
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+
+.upload-room-back::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.upload-room-back svg {
+  position: relative;
+
+  flex-shrink: 0;
+
+  color: var(--burgundy-900);
+
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms ease;
+}
+
+
+.upload-room-back:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-3px)
+    scale(1.015);
+
+  box-shadow:
+    0 12px 27px rgba(189, 148, 80, 0.35),
+    0 0 20px rgba(211, 176, 107, 0.2);
+}
+
+
+.upload-room-back:hover svg {
+  color: var(--burgundy-950);
+
+  transform: translateX(-4px);
+}
+
+
+.upload-room-back:hover::before {
+  animation:
+    uploadGoldButtonShine 700ms ease-out;
+}
+
+
+.upload-room-back:active {
+  transform:
+    translateY(-1px)
+    scale(0.985);
+
+  box-shadow:
+    0 6px 15px rgba(189, 148, 80, 0.25);
+}
+
+
+.upload-room-back:focus-visible {
+  outline: 2px solid var(--burgundy-700);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.upload-room-eyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--burgundy-700);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   HEADER TITLE
+========================================= */
+
+.upload-room-header h1 {
+  margin: 0;
+
+  color: var(--text-dark);
+
+  font-size: clamp(32px, 4vw, 46px);
+
+  font-weight: 600;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.035em;
+}
+
+
+.upload-room-header p {
+  max-width: 620px;
+
+  margin: 15px 0 0;
+
+  color: var(--text-medium);
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================
+   STEP
+========================================= */
+
+.upload-room-step {
+  display: flex;
+  align-items: baseline;
+
+  gap: 7px;
+
+  padding-top: 8px;
+
+  white-space: nowrap;
+}
+
+
+.upload-room-step span,
+.upload-room-step small {
+  color: var(--text-light);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.upload-room-step strong {
+  color: var(--burgundy-700);
+
+  font-size: 21px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   SELECTED ROOM
+========================================= */
+
+.upload-room-selected {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: fit-content;
+
+  margin-bottom: 30px;
+
+  padding: 10px 13px;
+
+  border: 1px solid
+    rgba(123, 29, 42, 0.12);
+
+  border-radius: 11px;
+
+  background:
+    rgba(123, 29, 42, 0.045);
+}
+
+
+.upload-room-selected-icon {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--burgundy-700);
+
+  color: var(--text-white);
+}
+
+
+.upload-room-selected span,
+.upload-room-selected strong {
+  display: block;
+}
+
+
+.upload-room-selected span {
+  margin-bottom: 2px;
+
+  color: var(--text-light);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+}
+
+
+.upload-room-selected strong {
+  color: var(--text-dark);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   SELECTED ROOM CHANGE
+   GOLD + BURGUNDY
+========================================= */
+
+.upload-room-selected button {
+  position: relative;
+
+  margin-left: 10px;
+
+  min-height: 30px;
+
+  padding: 0 11px;
+
+  border: 1px solid var(--gold-500);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 5px 13px rgba(189, 148, 80, 0.16);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms ease;
+}
+
+
+.upload-room-selected button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.upload-room-selected button:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-2px)
+    scale(1.02);
+
+  box-shadow:
+    0 9px 20px rgba(189, 148, 80, 0.28),
+    0 0 14px rgba(211, 176, 107, 0.16);
+}
+
+
+.upload-room-selected button:hover::before {
+  animation:
+    uploadGoldButtonShine 650ms ease-out;
+}
+
+
+.upload-room-selected button:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.upload-room-section {
+  width: 100%;
+}
+
+
+.upload-room-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 17px;
+}
+
+
+.upload-room-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--text-light);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.upload-room-section-heading h2 {
+  margin: 0;
+
+  color: var(--text-dark);
+
+  font-size: 20px;
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+}
+
+
+.upload-room-format {
+  color: var(--text-light);
+
+  font-size: 10px;
+}
+
+
+/* =========================================
+   DROPZONE
+========================================= */
+
+.upload-room-dropzone {
+  min-height: 340px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 40px;
+
+  border: 1.5px dashed
+    rgba(123, 29, 42, 0.25);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 253, 249, 0.9),
+      rgba(250, 245, 237, 0.72)
+    );
+
+  cursor: pointer;
+
+  text-align: center;
+
+  transition:
+    border-color var(--transition-normal),
+    background var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+
+.upload-room-dropzone:hover {
+  border-color:
+    rgba(123, 29, 42, 0.5);
+
+  background:
+    var(--cream-100);
+
+  box-shadow:
+    0 12px 30px rgba(55, 18, 16, 0.07);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   UPLOAD ICON
+========================================= */
+
+.upload-room-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 19px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(123, 29, 42, 0.08);
+
+  color: var(--burgundy-700);
+}
+
+
+.upload-room-dropzone h3 {
+  margin: 0;
+
+  color: var(--text-dark);
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+.upload-room-dropzone p {
+  margin: 7px 0 17px;
+
+  color: var(--text-light);
+
+  font-size: 11px;
+}
+
+
+/* =========================================
+   CHOOSE PHOTO
+   GOLD + BURGUNDY
+========================================= */
+
+.upload-room-browse {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: 0 18px;
+
+  border: 1px solid var(--gold-500);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 7px 17px rgba(189, 148, 80, 0.2);
+
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+
+.upload-room-browse::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.upload-room-dropzone:hover .upload-room-browse {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-3px)
+    scale(1.02);
+
+  box-shadow:
+    0 12px 25px rgba(189, 148, 80, 0.32),
+    0 0 18px rgba(211, 176, 107, 0.18);
+}
+
+
+.upload-room-dropzone:hover .upload-room-browse::before {
+  animation:
+    uploadGoldButtonShine 700ms ease-out;
+}
+
+
+.upload-room-dropzone small {
+  margin-top: 13px;
+
+  color: var(--text-light);
+
+  font-size: 9px;
+}
+
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+.upload-room-preview {
+  position: relative;
+
+  width: 100%;
+  height: 430px;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: var(--cream-200);
+
+  box-shadow:
+    0 10px 30px rgba(55, 18, 16, 0.1);
+}
+
+
+.upload-room-preview > img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+.upload-room-preview::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 8, 7, 0) 42%,
+      rgba(25, 8, 7, 0.68) 100%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   PREVIEW OVERLAY
+========================================= */
+
+.upload-room-preview-overlay {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 24px;
+}
+
+
+.upload-room-preview-info {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+
+.upload-room-preview-icon {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 253, 249, 0.94);
+
+  color: var(--burgundy-700);
+}
+
+
+.upload-room-preview-info strong,
+.upload-room-preview-info span {
+  display: block;
+
+  max-width: 300px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+.upload-room-preview-info strong {
+  margin-bottom: 3px;
+
+  color: var(--text-white);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+.upload-room-preview-info span {
+  color:
+    rgba(255, 250, 243, 0.7);
+
+  font-size: 9px;
+}
+
+
+.upload-room-preview-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+/* =========================================
+   PREVIEW CHANGE / REMOVE
+========================================= */
+
+.upload-room-change,
+.upload-room-remove {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 36px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--gold-400);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-950);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 16px rgba(189, 148, 80, 0.2);
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms ease;
+}
+
+
+.upload-room-change::before,
+.upload-room-remove::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.4),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.upload-room-change:hover,
+.upload-room-remove:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-300);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-2px)
+    scale(1.025);
+
+  box-shadow:
+    0 10px 22px rgba(189, 148, 80, 0.32),
+    0 0 16px rgba(211, 176, 107, 0.2);
+}
+
+
+.upload-room-change:hover::before,
+.upload-room-remove:hover::before {
+  animation:
+    uploadGoldButtonShine 650ms ease-out;
+}
+
+
+.upload-room-change:active,
+.upload-room-remove:active {
+  transform: scale(0.97);
+}
+
+
+.upload-room-change svg,
+.upload-room-remove svg {
+  color: var(--burgundy-950);
+
+  transition:
+    transform 220ms ease;
+}
+
+
+.upload-room-change:hover svg {
+  transform: rotate(8deg);
+}
+
+
+.upload-room-remove:hover svg {
+  transform: rotate(-8deg);
+}
+
+
+/* =========================================
+   TIPS
+========================================= */
+
+.upload-room-tips {
+  margin-top: 27px;
+
+  padding: 19px 20px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 13px;
+
+  background:
+    rgba(255, 255, 255, 0.55);
+}
+
+
+.upload-room-tips-title {
+  margin-bottom: 15px;
+}
+
+
+.upload-room-tips-title span {
+  color: var(--text-light);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+
+.upload-room-tips-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+
+.upload-room-tip {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+}
+
+
+.upload-room-tip-number {
+  flex-shrink: 0;
+
+  color: var(--burgundy-700);
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+.upload-room-tip p {
+  margin: 0;
+
+  color: var(--text-medium);
+
+  font-size: 10px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.upload-room-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-top: 28px;
+
+  padding-top: 23px;
+
+  border-top: 1px solid var(--border-light);
+}
+
+
+.upload-room-footer-info {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+
+.upload-room-footer-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background:
+    rgba(123, 29, 42, 0.07);
+
+  color: var(--burgundy-700);
+}
+
+
+.upload-room-footer-info strong,
+.upload-room-footer-info span {
+  display: block;
+}
+
+
+.upload-room-footer-info strong {
+  margin-bottom: 3px;
+
+  color: var(--text-dark);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+.upload-room-footer-info span {
+  color: var(--text-light);
+
+  font-size: 9.5px;
+}
+
+
+/* =========================================
+   CONTINUE
+   GOLD + BURGUNDY + GLOW
+========================================= */
+
+.upload-room-continue {
+  position: relative;
+
+  min-width: 145px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 0 20px;
+
+  border: 1px solid var(--cream-300);
+
+  border-radius: 999px;
+
+  background: var(--cream-200);
+
+  color: var(--text-light);
+
+  cursor: not-allowed;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  overflow: hidden;
+
+  transition:
+    background 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+
+.upload-room-continue.ready::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.upload-room-continue.ready {
+  background: var(--gold-500);
+
+  border-color: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(189, 148, 80, 0.22);
+
+  animation:
+    uploadGoldenButtonGlow 2.8s ease-in-out infinite;
+}
+
+
+.upload-room-continue.ready svg {
+  color: var(--burgundy-900);
+
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms ease;
+}
+
+
+@keyframes uploadGoldenButtonGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 8px 20px rgba(189, 148, 80, 0.20),
+      0 0 0 rgba(211, 176, 107, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 10px 27px rgba(189, 148, 80, 0.38),
+      0 0 20px rgba(211, 176, 107, 0.20);
+  }
+
+}
+
+
+.upload-room-continue.ready:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-3px)
+    scale(1.015);
+
+  box-shadow:
+    0 14px 32px rgba(189, 148, 80, 0.38),
+    0 0 24px rgba(211, 176, 107, 0.28);
+}
+
+
+.upload-room-continue.ready:hover svg {
+  color: var(--burgundy-950);
+
+  transform:
+    translateX(5px)
+    scale(1.05);
+}
+
+
+.upload-room-continue.ready:hover::before {
+  animation:
+    uploadGoldButtonShine 700ms ease-out;
+}
+
+
+.upload-room-continue.ready:active {
+  transform:
+    translateY(-1px)
+    scale(0.985);
+
+  box-shadow:
+    0 7px 17px rgba(189, 148, 80, 0.25);
+}
+
+
+.upload-room-continue:disabled {
+  background: var(--cream-200);
+
+  border-color: var(--cream-300);
+
+  color: var(--text-light);
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+
+  animation: none;
+}
+
+
+.upload-room-continue:disabled::before {
+  display: none;
+}
+
+
+.upload-room-continue:disabled svg {
+  color: var(--text-light);
+}
+
+
+/* =========================================
+   GOLD SHINE ANIMATION
+========================================= */
+
+@keyframes uploadGoldButtonShine {
+
+  0% {
+    left: -130%;
+  }
+
+  100% {
+    left: 150%;
+  }
+
+}
+
+
+/* =========================================
+   NO ROOM SELECTED
+========================================= */
+
+.upload-room-no-room {
+  min-height: 70vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+.upload-room-no-room .upload-room-icon {
+  margin-bottom: 18px;
+}
+
+
+.upload-room-no-room h2 {
+  margin: 0 0 8px;
+
+  color: var(--text-dark);
+
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+.upload-room-no-room p {
+  max-width: 420px;
+
+  margin: 0 0 22px;
+
+  color: var(--text-medium);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+.upload-room-no-room .upload-room-continue {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .upload-room-main {
+    padding:
+      42px 34px 36px;
+  }
+
+
+  .upload-room-preview {
+    height: 390px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .upload-room-main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding:
+      36px 24px 32px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 620px) {
+
+  .upload-room-main {
+    padding:
+      29px 17px 25px;
+  }
+
+
+  .upload-room-header {
+    flex-direction: column;
+
+    gap: 17px;
+
+    margin-bottom: 25px;
+  }
+
+
+  .upload-room-back {
+    min-height: 38px;
+
+    margin-bottom: 20px;
+
+    padding: 0 14px;
+
+    font-size: 9.5px;
+
+    border-radius: 999px;
+  }
+
+
+  .upload-room-header h1 {
+    font-size: 31px;
+  }
+
+
+  .upload-room-header p {
+    font-size: 12.5px;
+  }
+
+
+  .upload-room-step {
+    padding-top: 0;
+  }
+
+
+  .upload-room-selected {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+
+  .upload-room-selected button {
+    min-height: 32px;
+
+    padding: 0 10px;
+
+    border-radius: 999px;
+  }
+
+
+  .upload-room-section-heading {
+    align-items: center;
+  }
+
+
+  .upload-room-section-heading h2 {
+    font-size: 18px;
+  }
+
+
+  .upload-room-format {
+    display: none;
+  }
+
+
+  .upload-room-dropzone {
+    min-height: 300px;
+
+    padding: 30px 20px;
+  }
+
+
+  .upload-room-browse {
+    min-height: 39px;
+
+    border-radius: 999px;
+  }
+
+
+  .upload-room-preview {
+    height: 350px;
+  }
+
+
+  .upload-room-preview-overlay {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 15px;
+
+    padding: 18px;
+  }
+
+
+  .upload-room-preview-actions {
+    width: 100%;
+  }
+
+
+  .upload-room-change,
+  .upload-room-remove {
+    flex: 1;
+
+    min-height: 37px;
+
+    border-radius: 999px;
+  }
+
+
+  .upload-room-tips-grid {
+    grid-template-columns: 1fr;
+
+    gap: 13px;
+  }
+
+
+  .upload-room-footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 18px;
+  }
+
+
+  .upload-room-continue {
+    width: 100%;
+
+    border-radius: 999px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .upload-room-header h1 {
+    font-size: 28px;
+  }
+
+
+  .upload-room-back {
+    min-height: 36px;
+
+    padding: 0 12px;
+
+    font-size: 9px;
+
+    border-radius: 999px;
+  }
+
+
+  .upload-room-preview {
+    height: 320px;
+  }
+
+
+  .upload-room-dropzone {
+    min-height: 280px;
+  }
+
+}

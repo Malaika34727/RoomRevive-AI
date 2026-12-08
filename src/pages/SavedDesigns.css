@@ -1,0 +1,970 @@
+/* =========================================
+   SAVED DESIGNS PAGE
+========================================= */
+
+.saved-designs-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: var(--cream-50);
+  color: var(--text-dark);
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.saved-designs-main {
+  width: calc(100% - 250px);
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  padding: 48px 42px 70px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.saved-designs-header {
+  width: min(1180px, 100%);
+
+  margin: 0 auto 28px;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+
+.saved-designs-header-text {
+  min-width: 0;
+}
+
+
+.saved-designs-eyebrow {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  color: var(--gold-500);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+}
+
+
+.saved-designs-header h1 {
+  margin: 0;
+
+  color: var(--burgundy-900);
+
+  font-size: clamp(30px, 3vw, 42px);
+
+  line-height: 1.08;
+
+  font-weight: 800;
+}
+
+
+.saved-designs-header p {
+  max-width: 560px;
+
+  margin: 10px 0 0;
+
+  color: var(--text-medium);
+
+  font-size: 14px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================
+   NEW DESIGN BUTTON
+========================================= */
+
+.saved-designs-new-btn {
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 46px;
+
+  padding: 0 20px;
+
+  border: 1px solid var(--gold-400);
+
+  border-radius: 999px;
+
+  background: var(--gold-300);
+
+  color: var(--burgundy-900);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+.saved-designs-new-btn:hover {
+  transform: translateY(-2px);
+
+  background: var(--gold-400);
+
+  box-shadow:
+    0 10px 25px rgba(55, 18, 16, 0.14);
+}
+
+
+.saved-designs-new-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.saved-designs-summary {
+  width: min(1180px, 100%);
+
+  margin: 0 auto 22px;
+}
+
+
+.saved-designs-count {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 36px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 999px;
+
+  background: var(--cream-100);
+
+  color: var(--burgundy-700);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.saved-designs-count svg {
+  color: var(--gold-500);
+}
+
+
+/* =========================================
+   GRID
+========================================= */
+
+.saved-designs-grid {
+  width: min(1180px, 100%);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+
+/* =========================================
+   DESIGN CARD
+========================================= */
+
+.saved-design-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: var(--radius-large);
+
+  background: rgba(255, 253, 249, 0.96);
+
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+
+.saved-design-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--border-gold);
+
+  box-shadow: var(--shadow-card);
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.saved-design-image-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  height: 245px;
+
+  overflow: hidden;
+
+  background: var(--cream-200);
+}
+
+
+.saved-design-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform var(--transition-slow);
+}
+
+
+.saved-design-card:hover
+.saved-design-image {
+  transform: scale(1.035);
+}
+
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.saved-design-image-wrapper::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(35, 8, 13, 0.18),
+      transparent 45%,
+      rgba(35, 8, 13, 0.12)
+    );
+}
+
+
+/* =========================================
+   AI BADGE
+========================================= */
+
+.saved-design-ai-badge {
+  position: absolute;
+
+  top: 15px;
+  left: 15px;
+
+  z-index: 2;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  min-height: 30px;
+
+  padding: 0 11px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 999px;
+
+  background: rgba(53, 8, 18, 0.82);
+
+  color: var(--text-white);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  backdrop-filter: blur(10px);
+}
+
+
+.saved-design-ai-badge svg {
+  color: var(--gold-300);
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.saved-design-delete {
+  position: absolute;
+
+  top: 15px;
+  right: 15px;
+
+  z-index: 3;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 999px;
+
+  background: rgba(53, 8, 18, 0.82);
+
+  color: var(--text-white);
+
+  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+
+.saved-design-delete:hover {
+  transform: translateY(-2px);
+
+  background: var(--gold-300);
+
+  color: var(--burgundy-900);
+}
+
+
+.saved-design-delete:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.saved-design-content {
+  padding: 22px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.saved-design-title-row {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+
+.saved-design-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--gold-500);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+
+.saved-design-title-row h2 {
+  margin: 0;
+
+  color: var(--burgundy-900);
+
+  font-size: 21px;
+
+  line-height: 1.25;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   TAGS
+========================================= */
+
+.saved-design-tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-bottom: 15px;
+}
+
+
+.saved-design-tags span {
+  display: inline-flex;
+
+  align-items: center;
+
+  min-height: 28px;
+
+  padding: 0 10px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 999px;
+
+  background: var(--cream-100);
+
+  color: var(--burgundy-700);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+.saved-design-date {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 13px;
+
+  color: var(--text-light);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+.saved-design-date svg {
+  flex-shrink: 0;
+
+  color: var(--gold-500);
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.saved-design-summary {
+  display: -webkit-box;
+
+  margin: 0 0 18px;
+
+  color: var(--text-medium);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  overflow: hidden;
+
+
+  -webkit-box-orient: vertical;
+}
+
+
+/* =========================================
+   VIEW BUTTON
+========================================= */
+
+.saved-design-view-btn {
+  width: 100%;
+
+  min-height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid var(--gold-400);
+
+  border-radius: 999px;
+
+  background: var(--gold-300);
+
+  color: var(--burgundy-900);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+.saved-design-view-btn:hover {
+  transform: translateY(-2px);
+
+  background: var(--gold-400);
+
+  box-shadow:
+    0 8px 20px rgba(55, 18, 16, 0.13);
+}
+
+
+.saved-design-view-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.saved-designs-empty {
+  width: min(680px, 100%);
+
+  min-height: 430px;
+
+  margin: 65px auto 0;
+
+  padding: 50px 35px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: var(--radius-xl);
+
+  background: var(--cream-100);
+
+  box-shadow: var(--shadow-card);
+}
+
+
+.saved-designs-empty-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 18px;
+
+  background: var(--cream-200);
+
+  color: var(--burgundy-700);
+}
+
+
+.saved-designs-empty h2 {
+  margin: 0;
+
+  color: var(--burgundy-900);
+
+  font-size: 27px;
+
+  line-height: 1.25;
+}
+
+
+.saved-designs-empty p {
+  max-width: 450px;
+
+  margin: 11px 0 25px;
+
+  color: var(--text-medium);
+
+  font-size: 14px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================
+   EMPTY CREATE BUTTON
+========================================= */
+
+.saved-designs-create-btn {
+  min-height: 46px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 21px;
+
+  border: 1px solid var(--gold-400);
+
+  border-radius: 999px;
+
+  background: var(--gold-300);
+
+  color: var(--burgundy-900);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+.saved-designs-create-btn:hover {
+  transform: translateY(-2px);
+
+  background: var(--gold-400);
+
+  box-shadow:
+    0 10px 24px rgba(55, 18, 16, 0.14);
+}
+
+
+/* =========================================
+   BOTTOM CREATE CARD
+========================================= */
+
+.saved-designs-bottom-card {
+  width: min(1180px, 100%);
+
+  margin: 34px auto 0;
+
+  padding: 25px 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  border: 1px solid var(--border-gold);
+
+  border-radius: var(--radius-large);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(123, 29, 42, 0.05),
+      rgba(211, 176, 107, 0.1)
+    );
+}
+
+
+.saved-designs-bottom-icon {
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: var(--burgundy-800);
+
+  color: var(--gold-300);
+
+  box-shadow:
+    0 8px 20px rgba(55, 18, 16, 0.13);
+}
+
+
+.saved-designs-bottom-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.saved-designs-bottom-content
+.saved-designs-eyebrow {
+  margin-bottom: 5px;
+}
+
+
+.saved-designs-bottom-content h2 {
+  margin: 0;
+
+  color: var(--burgundy-900);
+
+  font-size: 20px;
+
+  line-height: 1.3;
+}
+
+
+.saved-designs-bottom-content p {
+  max-width: 700px;
+
+  margin: 6px 0 0;
+
+  color: var(--text-medium);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   BOTTOM BUTTON
+========================================= */
+
+.saved-designs-bottom-btn {
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 19px;
+
+  border: 1px solid var(--gold-400);
+
+  border-radius: 999px;
+
+  background: var(--gold-300);
+
+  color: var(--burgundy-900);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+.saved-designs-bottom-btn:hover {
+  transform: translateY(-2px);
+
+  background: var(--gold-400);
+
+  box-shadow:
+    0 9px 22px rgba(55, 18, 16, 0.13);
+}
+
+
+.saved-designs-bottom-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .saved-designs-main {
+    padding: 40px 30px 60px;
+  }
+
+  .saved-designs-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .saved-designs-header {
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .saved-designs-main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding: 30px 18px 50px;
+  }
+
+  .saved-designs-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+  }
+
+  .saved-designs-new-btn {
+    width: 100%;
+  }
+
+  .saved-designs-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .saved-design-image-wrapper {
+    height: 240px;
+  }
+
+  .saved-design-content {
+    padding: 20px;
+  }
+
+  .saved-designs-bottom-card {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 23px;
+  }
+
+  .saved-designs-bottom-btn {
+    width: 100%;
+  }
+
+  .saved-designs-empty {
+    min-height: 380px;
+
+    margin-top: 40px;
+
+    padding: 38px 22px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .saved-designs-main {
+    padding: 24px 14px 40px;
+  }
+
+  .saved-designs-header h1 {
+    font-size: 30px;
+  }
+
+  .saved-designs-header p {
+    font-size: 13px;
+  }
+
+  .saved-design-image-wrapper {
+    height: 220px;
+  }
+
+  .saved-design-content {
+    padding: 18px;
+  }
+
+  .saved-design-title-row h2 {
+    font-size: 19px;
+  }
+
+  .saved-designs-bottom-card {
+    padding: 20px;
+  }
+
+  .saved-designs-empty {
+    padding: 32px 18px;
+  }
+
+  .saved-designs-empty h2 {
+    font-size: 23px;
+  }
+}

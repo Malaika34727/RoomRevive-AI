@@ -1,0 +1,614 @@
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  z-index: 1000;
+
+  width: 250px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  padding: 28px 16px 20px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--burgundy-900) 0%,
+      var(--burgundy-950) 100%
+    );
+
+  color: var(--text-white);
+
+  border-right: 1px solid
+    rgba(226, 197, 138, 0.12);
+
+  box-shadow:
+    8px 0 30px rgba(55, 18, 16, 0.12);
+
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.sidebar-brand {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  /*
+    Fixed height keeps the navigation
+    position stable even with a larger logo.
+  */
+  height: 78px;
+
+  margin-bottom: 42px;
+
+  padding: 0 8px;
+
+  box-sizing: border-box;
+}
+
+
+.sidebar-brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: auto;
+  height: 78px;
+
+  text-decoration: none;
+}
+
+
+/* =========================================
+   ROOMREVIVE LOGO
+========================================= */
+
+.sidebar-brand-logo {
+  width: 88px;
+  height: 88px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+
+  transition:
+    transform var(--transition-fast);
+}
+
+
+.sidebar-brand-logo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  max-width: 100%;
+  max-height: 100%;
+}
+
+
+.sidebar-brand-link:hover .sidebar-brand-logo {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.sidebar-navigation {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+
+.sidebar-section-label {
+  display: block;
+
+  margin: 0 11px 12px;
+
+  color: rgba(255, 250, 243, 0.42);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   SIDEBAR LINK
+========================================= */
+
+.sidebar-link {
+  position: relative;
+
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  box-sizing: border-box;
+
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: rgba(255, 250, 243, 0.68);
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+
+.sidebar-link svg {
+  flex-shrink: 0;
+
+  color: rgba(226, 197, 138, 0.72);
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+
+.sidebar-link:hover {
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  color: var(--text-white);
+
+  border-color:
+    rgba(226, 197, 138, 0.08);
+
+  transform: translateX(2px);
+}
+
+
+.sidebar-link:hover svg {
+  color: var(--gold-300);
+
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   ACTIVE LINK
+========================================= */
+
+.sidebar-link.active {
+  background:
+    linear-gradient(
+      90deg,
+      var(--burgundy-700),
+      var(--burgundy-600)
+    );
+
+  color: var(--text-white);
+
+  border-color:
+    rgba(226, 197, 138, 0.14);
+
+  box-shadow:
+    0 7px 18px rgba(0, 0, 0, 0.14);
+}
+
+
+.sidebar-link.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: -1px;
+  top: 10px;
+  bottom: 10px;
+
+  width: 3px;
+
+  border-radius: 0 3px 3px 0;
+
+  background: var(--gold-300);
+}
+
+
+.sidebar-link.active svg {
+  color: var(--gold-300);
+}
+
+
+/* =========================================
+   BOTTOM AREA
+========================================= */
+
+.sidebar-bottom {
+  width: 100%;
+
+  margin-top: auto;
+}
+
+
+.sidebar-divider {
+  width: calc(100% - 18px);
+
+  height: 1px;
+
+  margin: 0 auto 14px;
+
+  background:
+    rgba(255, 250, 243, 0.09);
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.sidebar-logout {
+  width: 100%;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 13px;
+
+  box-sizing: border-box;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: rgba(255, 250, 243, 0.58);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-align: left;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+
+.sidebar-logout svg {
+  flex-shrink: 0;
+
+  color: rgba(226, 197, 138, 0.65);
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+
+.sidebar-logout:hover {
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  color: var(--text-white);
+
+  border-color:
+    rgba(226, 197, 138, 0.08);
+}
+
+
+.sidebar-logout:hover svg {
+  color: var(--gold-300);
+
+  transform: translateX(2px);
+}
+
+
+/* =========================================
+   MOBILE CLOSE BUTTON
+========================================= */
+
+.sidebar-close {
+  display: none;
+
+  position: absolute;
+
+  top: 18px;
+  right: 16px;
+
+  width: 36px;
+  height: 36px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid
+    rgba(255, 250, 243, 0.12);
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  color: var(--text-white);
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+
+.sidebar-close:hover {
+  background:
+    rgba(255, 255, 255, 0.1);
+
+  border-color:
+    rgba(226, 197, 138, 0.25);
+
+  transform: rotate(4deg);
+}
+
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.sidebar-overlay {
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 999;
+
+  background:
+    rgba(28, 7, 10, 0.48);
+
+  backdrop-filter: blur(3px);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition-normal);
+}
+
+
+.sidebar-overlay.active {
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.sidebar::-webkit-scrollbar-thumb {
+  background:
+    rgba(226, 197, 138, 0.18);
+
+  border-radius: 10px;
+}
+
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background:
+    rgba(226, 197, 138, 0.3);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 250px;
+
+    transform: translateX(-100%);
+
+    transition:
+      transform 300ms ease;
+
+    box-shadow:
+      15px 0 40px rgba(55, 18, 16, 0.2);
+  }
+
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+
+  .sidebar-close {
+    display: flex;
+  }
+
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+
+  .sidebar-brand {
+    margin-bottom: 38px;
+
+    padding-left: 8px;
+
+    height: 74px;
+  }
+
+
+  .sidebar-brand-link {
+    height: 74px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sidebar {
+    width: min(280px, 88vw);
+
+    padding:
+      24px 14px 18px;
+  }
+
+
+  .sidebar-brand {
+    margin-bottom: 34px;
+
+    padding-left: 8px;
+
+    height: 72px;
+  }
+
+
+  .sidebar-brand-link {
+    height: 72px;
+  }
+
+
+  .sidebar-brand-logo {
+    width: 76px;
+    height: 76px;
+  }
+
+
+  .sidebar-link {
+    min-height: 45px;
+
+    font-size: 12.5px;
+  }
+
+
+  .sidebar-logout {
+    min-height: 44px;
+
+    font-size: 12.5px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .sidebar {
+    width: 86vw;
+  }
+
+
+  .sidebar-brand {
+    margin-bottom: 30px;
+
+    padding-left: 6px;
+
+    height: 66px;
+  }
+
+
+  .sidebar-brand-link {
+    height: 66px;
+  }
+
+
+  .sidebar-brand-logo {
+    width: 68px;
+    height: 68px;
+  }
+
+
+  .sidebar-link {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+
+  .sidebar-logout {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+}
