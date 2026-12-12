@@ -1,0 +1,709 @@
+/* =========================================================
+   ROOMREVIVE AI — GLOBAL APP STYLES
+   ========================================================= */
+
+:root {
+  /* Brand Colors */
+  --burgundy-950: #350812;
+  --burgundy-900: #420914;
+  --burgundy-800: #520b19;
+  --burgundy-700: #671321;
+  --burgundy-600: #7b1d2a;
+
+  /* Warm Neutrals */
+  --cream-50: #fffdf9;
+  --cream-100: #faf5ed;
+  --cream-200: #f3eadc;
+  --cream-300: #e8dccb;
+  --cream-400: #d8c8b3;
+
+  /* Accent */
+  --gold-300: #e2c58a;
+  --gold-400: #d3b06b;
+  --gold-500: #bd9450;
+
+  /* Text */
+  --text-dark: #2d211c;
+  --text-medium: #66564b;
+  --text-light: #8a796d;
+  --text-white: #fffaf3;
+
+  /* Borders */
+  --border-light: rgba(68, 29, 23, 0.12);
+  --border-medium: rgba(68, 29, 23, 0.2);
+  --border-gold: rgba(211, 176, 107, 0.45);
+
+  /* Shadows */
+  --shadow-soft:
+    0 8px 25px rgba(55, 18, 16, 0.08);
+
+  --shadow-card:
+    0 12px 35px rgba(55, 18, 16, 0.1);
+
+  --shadow-heavy:
+    0 20px 55px rgba(55, 18, 16, 0.16);
+
+  /* Radius */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --radius-xl: 24px;
+
+  /* Layout */
+  --container-width: 1240px;
+
+  /* Animation */
+  --transition-fast: 180ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--cream-100);
+  color: var(--text-dark);
+
+  font-family:
+    "Segoe UI",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-dark);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  color: var(--text-medium);
+}
+
+/* =========================================================
+   APP ROOT
+   ========================================================= */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* =========================================================
+   COMMON CONTAINER
+   ========================================================= */
+
+.page-container {
+  width: min(100% - 40px, var(--container-width));
+  margin: 0 auto;
+}
+
+/* =========================================================
+   COMMON BUTTONS
+   ========================================================= */
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 22px;
+
+  border-radius: var(--radius-small);
+
+  background: var(--burgundy-800);
+  color: var(--text-white);
+
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.primary-button:hover {
+  background: var(--burgundy-700);
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(66, 9, 20, 0.2);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px 22px;
+
+  border: 1px solid var(--burgundy-800);
+  border-radius: var(--radius-small);
+
+  background: transparent;
+  color: var(--burgundy-800);
+
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal),
+    transform var(--transition-fast);
+}
+
+.secondary-button:hover {
+  background: var(--burgundy-800);
+  color: var(--text-white);
+  transform: translateY(-2px);
+}
+
+/* Gold button */
+
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px 22px;
+
+  border-radius: var(--radius-small);
+
+  background: var(--gold-400);
+  color: var(--burgundy-950);
+
+  font-weight: 600;
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-normal),
+    background var(--transition-normal);
+}
+
+.gold-button:hover {
+  background: var(--gold-300);
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(189, 148, 80, 0.22);
+}
+
+/* =========================================================
+   COMMON CARD
+   ========================================================= */
+
+.common-card {
+  background: var(--cream-50);
+
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-medium);
+
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.common-card:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--border-medium);
+
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================================================
+   IMAGE HOVER
+   ========================================================= */
+
+.image-hover {
+  overflow: hidden;
+}
+
+.image-hover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    transform 600ms ease,
+    filter 500ms ease;
+}
+
+.image-hover:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   FORM ELEMENTS
+   ========================================================= */
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-small);
+
+  background: var(--cream-50);
+  color: var(--text-dark);
+
+  outline: none;
+
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background var(--transition-normal);
+}
+
+.form-input,
+.form-select {
+  min-height: 46px;
+  padding: 10px 13px;
+}
+
+.form-textarea {
+  min-height: 110px;
+  padding: 12px 13px;
+
+  resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-light);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--gold-500);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(211, 176, 107, 0.13);
+}
+
+/* =========================================================
+   SECTION HEADINGS
+   ========================================================= */
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 10px;
+
+  color: var(--burgundy-700);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+
+  width: 25px;
+  height: 1px;
+
+  background: var(--gold-400);
+}
+
+.section-title {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+
+  color: var(--burgundy-900);
+}
+
+.section-description {
+  max-width: 650px;
+
+  margin-top: 14px;
+
+  color: var(--text-medium);
+
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   PAGE TRANSITION
+   ========================================================= */
+
+.page-enter {
+  animation: pageEnter 600ms ease-out both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FADE UP
+   ========================================================= */
+
+.fade-up {
+  animation: fadeUp 700ms ease-out both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FADE IN
+   ========================================================= */
+
+.fade-in {
+  animation: fadeIn 700ms ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   SCALE IN
+   ========================================================= */
+
+.scale-in {
+  animation: scaleIn 600ms ease-out both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   SLIDE FROM LEFT
+   ========================================================= */
+
+.slide-left {
+  animation: slideLeft 650ms ease-out both;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   SLIDE FROM RIGHT
+   ========================================================= */
+
+.slide-right {
+  animation: slideRight 650ms ease-out both;
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   STAGGER ANIMATIONS
+   ========================================================= */
+
+.stagger-1 {
+  animation-delay: 100ms;
+}
+
+.stagger-2 {
+  animation-delay: 200ms;
+}
+
+.stagger-3 {
+  animation-delay: 300ms;
+}
+
+.stagger-4 {
+  animation-delay: 400ms;
+}
+
+.stagger-5 {
+  animation-delay: 500ms;
+}
+
+.stagger-6 {
+  animation-delay: 600ms;
+}
+
+/* =========================================================
+   FLOATING ANIMATION
+   ========================================================= */
+
+.float-animation {
+  animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* =========================================================
+   SHIMMER
+   ========================================================= */
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+
+  animation: shimmerMove 2.2s infinite;
+}
+
+@keyframes shimmerMove {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burgundy-700);
+  border-radius: 20px;
+
+  border: 2px solid var(--cream-200);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burgundy-900);
+}
+
+/* =========================================================
+   TEXT SELECTION
+   ========================================================= */
+
+::selection {
+  background: var(--gold-400);
+  color: var(--burgundy-950);
+}
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .page-container {
+    width: min(100% - 28px, var(--container-width));
+  }
+
+  .section-title {
+    font-size: 2.1rem;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .gold-button {
+    min-height: 42px;
+    padding: 9px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    width: min(100% - 22px, var(--container-width));
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .section-description {
+    font-size: 0.88rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

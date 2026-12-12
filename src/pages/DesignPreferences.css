@@ -1,0 +1,1244 @@
+/* =========================================
+   DESIGN PREFERENCES PAGE
+========================================= */
+
+.design-preferences-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: var(--cream-50);
+  color: var(--text-dark);
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.design-preferences-main {
+  width: calc(100% - 250px);
+
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  box-sizing: border-box;
+
+  padding: 46px 52px 42px;
+}
+
+
+.design-preferences-container {
+  width: min(
+    var(--container-width, 1240px),
+    100%
+  );
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.design-preferences-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 40px;
+
+  margin-bottom: 38px;
+}
+
+
+.design-preferences-header-content {
+  max-width: 700px;
+}
+
+
+/* =========================================
+   BACK BUTTON
+   GOLD + BURGUNDY
+========================================= */
+
+.design-preferences-back {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  margin-bottom: 24px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--gold-500);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 7px 18px rgba(189, 148, 80, 0.2);
+
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+
+/* =========================================
+   BACK BUTTON SHINE
+========================================= */
+
+.design-preferences-back::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.design-preferences-back svg {
+  position: relative;
+
+  flex-shrink: 0;
+
+  color: var(--burgundy-900);
+
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms ease;
+}
+
+
+.design-preferences-back:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-3px)
+    scale(1.015);
+
+  box-shadow:
+    0 12px 27px rgba(189, 148, 80, 0.35),
+    0 0 20px rgba(211, 176, 107, 0.2);
+}
+
+
+.design-preferences-back:hover svg {
+  color: var(--burgundy-950);
+
+  transform: translateX(-4px);
+}
+
+
+.design-preferences-back:hover::before {
+  animation:
+    designGoldButtonShine 700ms ease-out;
+}
+
+
+.design-preferences-back:active {
+  transform:
+    translateY(-1px)
+    scale(0.985);
+
+  box-shadow:
+    0 6px 15px rgba(189, 148, 80, 0.25);
+}
+
+
+.design-preferences-back:focus-visible {
+  outline: 2px solid var(--burgundy-700);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.design-preferences-eyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--burgundy-700);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   HEADER TITLE
+========================================= */
+
+.design-preferences-header h1 {
+  margin: 0;
+
+  color: var(--text-dark);
+
+  font-size: clamp(32px, 4vw, 46px);
+
+  font-weight: 600;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.035em;
+}
+
+
+.design-preferences-header p {
+  max-width: 620px;
+
+  margin: 15px 0 0;
+
+  color: var(--text-medium);
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================
+   STEP
+========================================= */
+
+.design-preferences-step {
+  display: flex;
+  align-items: baseline;
+
+  gap: 7px;
+
+  padding-top: 8px;
+
+  white-space: nowrap;
+}
+
+
+.design-preferences-step span,
+.design-preferences-step small {
+  color: var(--text-light);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.design-preferences-step strong {
+  color: var(--burgundy-700);
+
+  font-size: 21px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.design-preferences-section {
+  width: 100%;
+
+  margin-bottom: 34px;
+
+  padding-bottom: 34px;
+
+  border-bottom: 1px solid var(--border-light);
+}
+
+
+.design-preferences-section:last-of-type {
+  margin-bottom: 0;
+
+  border-bottom: none;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.design-preferences-section-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+
+.design-preferences-heading-icon {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid
+    rgba(123, 29, 42, 0.12);
+
+  border-radius: 10px;
+
+  background:
+    rgba(123, 29, 42, 0.07);
+
+  color: var(--burgundy-700);
+}
+
+
+.design-preferences-section-heading span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--text-light);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.design-preferences-section-heading h2 {
+  margin: 0;
+
+  color: var(--text-dark);
+
+  font-size: 20px;
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+}
+
+
+/* =========================================
+   DESIGN STYLE GRID
+========================================= */
+
+.design-style-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+
+.design-style-card {
+  min-height: 118px;
+
+  padding: 18px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 13px;
+
+  background:
+    rgba(255, 253, 249, 0.82);
+
+  color: var(--text-dark);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color var(--transition-normal),
+    background var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+
+.design-style-card:hover {
+  border-color:
+    rgba(123, 29, 42, 0.3);
+
+  background:
+    var(--cream-100);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 24px rgba(55, 18, 16, 0.07);
+}
+
+
+.design-style-card.selected {
+  border-color: var(--burgundy-700);
+
+  background:
+    rgba(123, 29, 42, 0.055);
+
+  box-shadow:
+    0 9px 25px rgba(66, 9, 20, 0.09);
+}
+
+
+.design-style-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+
+.design-style-name {
+  color: var(--text-dark);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.design-style-card p {
+  margin: 0;
+
+  color: var(--text-light);
+
+  font-size: 10px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================
+   CHECK
+   BURGUNDY + WHITE
+========================================= */
+
+.design-option-check {
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--burgundy-700);
+
+  color: var(--text-white);
+}
+
+
+/* =========================================
+   PALETTE GRID
+========================================= */
+
+.design-palette-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+
+.design-palette-card {
+  overflow: hidden;
+
+  padding: 0;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 13px;
+
+  background: var(--cream-50);
+
+  color: var(--text-dark);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+
+.design-palette-card:hover {
+  border-color:
+    rgba(123, 29, 42, 0.3);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 24px rgba(55, 18, 16, 0.07);
+}
+
+
+.design-palette-card.selected {
+  border-color: var(--burgundy-700);
+
+  box-shadow:
+    0 9px 25px rgba(66, 9, 20, 0.1);
+}
+
+
+.design-palette-colors {
+  display: flex;
+
+  width: 100%;
+
+  height: 72px;
+}
+
+
+.design-palette-color {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.design-palette-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 47px;
+
+  padding: 0 14px;
+}
+
+
+.design-palette-info span {
+  color: var(--text-dark);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+.design-palette-info svg {
+  flex-shrink: 0;
+
+  color: var(--burgundy-700);
+}
+
+
+/* =========================================
+   CHOICE GRID
+========================================= */
+
+.design-choice-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+
+.design-choice-card {
+  min-height: 100px;
+
+  padding: 17px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 13px;
+
+  background:
+    rgba(255, 253, 249, 0.82);
+
+  color: var(--text-dark);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  transition:
+    border-color var(--transition-normal),
+    background var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+
+.design-choice-card:hover {
+  border-color:
+    rgba(123, 29, 42, 0.3);
+
+  background: var(--cream-100);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 24px rgba(55, 18, 16, 0.07);
+}
+
+
+.design-choice-card.selected {
+  border-color: var(--burgundy-700);
+
+  background:
+    rgba(123, 29, 42, 0.055);
+
+  box-shadow:
+    0 9px 25px rgba(66, 9, 20, 0.09);
+}
+
+
+.design-choice-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 8px;
+}
+
+
+.design-choice-card-header > span:first-child {
+  color: var(--text-dark);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.design-choice-card p {
+  margin: 0;
+
+  color: var(--text-light);
+
+  font-size: 10px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================
+   NOTES
+========================================= */
+
+.design-notes-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+.design-notes-wrapper textarea {
+  width: 100%;
+  min-height: 130px;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  resize: vertical;
+
+  padding: 16px 17px 35px;
+
+  border: 1px solid var(--border-light);
+
+  border-radius: 13px;
+
+  outline: none;
+
+  background:
+    rgba(255, 253, 249, 0.85);
+
+  color: var(--text-dark);
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  line-height: 1.65;
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+
+.design-notes-wrapper textarea::placeholder {
+  color: var(--text-light);
+}
+
+
+.design-notes-wrapper textarea:hover {
+  border-color:
+    rgba(123, 29, 42, 0.22);
+}
+
+
+.design-notes-wrapper textarea:focus {
+  border-color: var(--burgundy-700);
+
+  background: var(--cream-50);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(123, 29, 42, 0.07);
+}
+
+
+.design-notes-count {
+  position: absolute;
+
+  right: 14px;
+  bottom: 11px;
+
+  color: var(--text-light);
+
+  font-size: 8px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.design-preferences-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-top: 6px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border-light);
+}
+
+
+.design-preferences-footer-info {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+
+.design-preferences-footer-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background:
+    rgba(123, 29, 42, 0.07);
+
+  color: var(--burgundy-700);
+}
+
+
+.design-preferences-footer-info strong,
+.design-preferences-footer-info span {
+  display: block;
+}
+
+
+.design-preferences-footer-info strong {
+  margin-bottom: 3px;
+
+  color: var(--text-dark);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+.design-preferences-footer-info span {
+  color: var(--text-light);
+
+  font-size: 9.5px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   GENERATE BUTTON
+   GOLD + BURGUNDY + GLOW
+========================================= */
+
+.design-preferences-generate {
+  position: relative;
+
+  min-width: 185px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 0 20px;
+
+  border: 1px solid var(--gold-500);
+
+  border-radius: 999px;
+
+  background: var(--gold-500);
+
+  color: var(--burgundy-900);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 20px rgba(189, 148, 80, 0.22);
+
+  animation:
+    designGoldenButtonGlow 2.8s ease-in-out infinite;
+
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+
+/* =========================================
+   GENERATE BUTTON SHINE
+========================================= */
+
+.design-preferences-generate::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 253, 249, 0.42),
+      transparent
+    );
+
+  transform: skewX(-22deg);
+
+  pointer-events: none;
+}
+
+
+.design-preferences-generate span,
+.design-preferences-generate svg {
+  position: relative;
+}
+
+
+/* =========================================
+   GOLDEN GLOW
+========================================= */
+
+@keyframes designGoldenButtonGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 8px 20px rgba(189, 148, 80, 0.20),
+      0 0 0 rgba(211, 176, 107, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 10px 27px rgba(189, 148, 80, 0.38),
+      0 0 20px rgba(211, 176, 107, 0.20);
+  }
+
+}
+
+
+/* =========================================
+   GENERATE HOVER
+========================================= */
+
+.design-preferences-generate:hover {
+  background: var(--gold-400);
+
+  border-color: var(--gold-400);
+
+  color: var(--burgundy-950);
+
+  transform:
+    translateY(-3px)
+    scale(1.015);
+
+  box-shadow:
+    0 14px 32px rgba(189, 148, 80, 0.38),
+    0 0 24px rgba(211, 176, 107, 0.28);
+}
+
+
+.design-preferences-generate:hover::before {
+  animation:
+    designGoldButtonShine 700ms ease-out;
+}
+
+
+.design-preferences-generate svg {
+  color: var(--burgundy-900);
+
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms ease;
+}
+
+
+.design-preferences-generate:hover svg {
+  color: var(--burgundy-950);
+
+  transform:
+    translateX(5px)
+    scale(1.05);
+}
+
+
+/* =========================================
+   GENERATE ACTIVE
+========================================= */
+
+.design-preferences-generate:active {
+  transform:
+    translateY(-1px)
+    scale(0.985);
+
+  box-shadow:
+    0 7px 17px rgba(189, 148, 80, 0.25);
+}
+
+
+/* =========================================
+   GENERATE FOCUS
+========================================= */
+
+.design-preferences-generate:focus-visible {
+  outline: 2px solid var(--burgundy-700);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   SHINE ANIMATION
+========================================= */
+
+@keyframes designGoldButtonShine {
+
+  0% {
+    left: -130%;
+  }
+
+  100% {
+    left: 150%;
+  }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .design-preferences-main {
+    padding:
+      42px 34px 36px;
+  }
+
+
+  .design-style-grid,
+  .design-palette-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .design-preferences-main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding:
+      36px 24px 32px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 620px) {
+
+  .design-preferences-main {
+    padding:
+      29px 17px 25px;
+  }
+
+
+  .design-preferences-header {
+    flex-direction: column;
+
+    gap: 17px;
+
+    margin-bottom: 32px;
+  }
+
+
+  .design-preferences-back {
+    min-height: 38px;
+
+    margin-bottom: 20px;
+
+    padding: 0 14px;
+
+    font-size: 9.5px;
+
+    border-radius: 999px;
+  }
+
+
+  .design-preferences-header h1 {
+    font-size: 31px;
+  }
+
+
+  .design-preferences-header p {
+    font-size: 12.5px;
+  }
+
+
+  .design-preferences-step {
+    padding-top: 0;
+  }
+
+
+  .design-preferences-section {
+    margin-bottom: 29px;
+
+    padding-bottom: 29px;
+  }
+
+
+  .design-preferences-section-heading {
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+
+  .design-preferences-heading-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+
+  .design-preferences-section-heading h2 {
+    font-size: 18px;
+  }
+
+
+  .design-style-grid,
+  .design-palette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+  }
+
+
+  .design-style-card {
+    min-height: 100px;
+
+    padding: 16px;
+  }
+
+
+  .design-palette-colors {
+    height: 64px;
+  }
+
+
+  .design-choice-grid {
+    grid-template-columns: 1fr;
+
+    gap: 11px;
+  }
+
+
+  .design-choice-card {
+    min-height: 88px;
+  }
+
+
+  .design-preferences-footer {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 18px;
+  }
+
+
+  .design-preferences-generate {
+    width: 100%;
+
+    border-radius: 999px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .design-preferences-header h1 {
+    font-size: 28px;
+  }
+
+
+  .design-preferences-back {
+    min-height: 36px;
+
+    padding: 0 12px;
+
+    font-size: 9px;
+  }
+
+
+  .design-preferences-section-heading h2 {
+    font-size: 17px;
+  }
+
+
+  .design-style-card,
+  .design-choice-card {
+    padding: 14px;
+  }
+
+
+  .design-preferences-generate {
+    height: 46px;
+
+    font-size: 10.5px;
+  }
+
+}
